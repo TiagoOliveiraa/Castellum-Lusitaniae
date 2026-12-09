@@ -56,9 +56,35 @@ export function getMarkerSize(difficulty: Difficulty): {
   };
 }
 
-// Visited takes precedence. The "nearby" branch is added with the location feature (US3).
-export function getVisitState(castle: Pick<Castle, 'id'>, visitedIds: ReadonlySet<string>): VisitState {
-  return visitedIds.has(castle.id) ? 'visitado' : 'nao-visitado';
+export type LatLng = { lat: number; lng: number };
+
+export const NEARBY_DISTANCE_M = 1000;
+
+const EARTH_RADIUS_M = 6_371_000;
+const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
+
+// Haversine great-circle distance in metres.
+export function distanceInMeters(a: LatLng, b: LatLng): number {
+  const dLat = toRadians(b.lat - a.lat);
+  const dLng = toRadians(b.lng - a.lng);
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRadians(a.lat)) * Math.cos(toRadians(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * EARTH_RADIUS_M * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+// Priority: visited > nearby > not visited. "Nearby" needs a player location; without one
+// (the current map, see plan.md) a castle is never nearby.
+export function getVisitState(
+  castle: Pick<Castle, 'id' | 'coordinates'>,
+  visitedIds: ReadonlySet<string>,
+  playerLocation?: LatLng
+): VisitState {
+  if (visitedIds.has(castle.id)) return 'visitado';
+  if (playerLocation && distanceInMeters(castle.coordinates, playerLocation) <= NEARBY_DISTANCE_M) {
+    return 'nearby';
+  }
+  return 'nao-visitado';
 }
 
 export function getVisitStateLabel(state: VisitState): string {

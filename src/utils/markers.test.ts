@@ -9,8 +9,10 @@ import {
   getConservationKey,
   getMarkerSize,
   getMarkerSpec,
+  distanceInMeters,
   getVisitState,
   getVisitStateLabel,
+  NEARBY_DISTANCE_M,
 } from './markers';
 
 const makeCastle = (overrides: Partial<Castle> = {}): Castle => ({
@@ -119,5 +121,44 @@ describe('getVisitState (without location)', () => {
   it('ignores visited ids that match no castle', () => {
     const castle = makeCastle({ id: '1' });
     expect(getVisitState(castle, new Set(['999']))).toBe('nao-visitado');
+  });
+});
+
+describe('distanceInMeters', () => {
+  it('returns 0 for the same point', () => {
+    expect(distanceInMeters({ lat: 41.4478, lng: -8.2902 }, { lat: 41.4478, lng: -8.2902 })).toBe(0);
+  });
+
+  it('returns about 15.7 km from Guimarães to Braga city centre', () => {
+    const d = distanceInMeters({ lat: 41.4478, lng: -8.2902 }, { lat: 41.5454, lng: -8.4265 });
+    expect(d).toBeGreaterThan(15700 * 0.98);
+    expect(d).toBeLessThan(15700 * 1.02);
+  });
+});
+
+describe('NEARBY_DISTANCE_M', () => {
+  it('is 1000 metres', () => {
+    expect(NEARBY_DISTANCE_M).toBe(1000);
+  });
+});
+
+describe('getVisitState (with location)', () => {
+  const guimaraes = makeCastle({ id: '1', coordinates: { lat: 41.4478, lng: -8.2902 } });
+
+  it('returns nearby when the player is within 1000 m of an unvisited castle', () => {
+    // ~556 m north of the castle
+    const near = { lat: 41.4528, lng: -8.2902 };
+    expect(getVisitState(guimaraes, new Set(), near)).toBe('nearby');
+  });
+
+  it('returns nao-visitado when the player is more than 1000 m away', () => {
+    // ~2.2 km north of the castle
+    const far = { lat: 41.4678, lng: -8.2902 };
+    expect(getVisitState(guimaraes, new Set(), far)).toBe('nao-visitado');
+  });
+
+  it('returns visitado when the castle is both visited and nearby (visited wins)', () => {
+    const near = { lat: 41.4528, lng: -8.2902 };
+    expect(getVisitState(guimaraes, new Set(['1']), near)).toBe('visitado');
   });
 });

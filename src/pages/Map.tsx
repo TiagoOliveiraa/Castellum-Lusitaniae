@@ -1,9 +1,8 @@
 import { useState, useEffect, useLayoutEffect } from 'react';
-import { MapContainer, TileLayer, GeoJSON, useMap, useMapEvents } from 'react-leaflet';
+import { MapContainer, TileLayer, GeoJSON, useMap } from 'react-leaflet';
 import type { GeoJsonObject } from 'geojson';
-import type { LeafletMouseEvent } from 'leaflet';
 import styled from 'styled-components';
-import { isInPortugal, PORTUGAL_POLYGON } from '../utils/portugal';
+import { PORTUGAL_POLYGON } from '../utils/portugal';
 import { CastleMarkers } from '../components/CastleMarkers';
 
 const TILE_URL = 'https://tiles.stadiamaps.com/tiles/stamen_watercolor/{z}/{x}/{y}.jpg';
@@ -119,18 +118,6 @@ const PortugalLabelsLayer = () => {
   return null;
 };
 
-// Fires onClick only when the click is within Portugal's borders
-const PortugalClickGuard = ({ onClick }: { onClick: (e: LeafletMouseEvent) => void }) => {
-  useMapEvents({
-    click(e) {
-      if (isInPortugal(e.latlng.lat, e.latlng.lng)) {
-        onClick(e);
-      }
-    },
-  });
-  return null;
-};
-
 const PORTUGAL_CENTER: [number, number] = [39.5, -8.0];
 const PORTUGAL_ZOOM = 7;
 
@@ -157,7 +144,6 @@ export const Map = () => {
         pane="labelsPane"
       />
       <PortugalLabelsLayer />
-      <PortugalClickGuard onClick={e => console.log('Clique em Portugal:', e.latlng)} />
       {border && (
         <GeoJSON
           data={border}

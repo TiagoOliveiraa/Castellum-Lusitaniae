@@ -2,11 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement, type ReactNode } from 'react';
 import { useCastleStore } from '../store/useCastleStore';
+import { ConservationState } from '../store/types';
 import { useVisitStore } from '../store/useVisitStore';
 import { CastleMarkerList, CastleMarkers } from './CastleMarkers';
 
 // Leaflet cannot load in the Node test environment; see CastleMarker.test.tsx and research.md R1.
-type StandInIcon = { options: { className: string } };
+type StandInIcon = { options: { className: string; iconSize: [number, number] } };
 
 vi.mock('leaflet', () => ({
   default: {
@@ -21,6 +22,7 @@ vi.mock('react-leaflet', () => ({
       {
         'data-testid': 'marker',
         'data-icon-key': props.icon.options.className,
+        'data-icon-size': props.icon.options.iconSize.join(','),
         title: props.title,
       },
       props.children
@@ -77,5 +79,27 @@ describe('CastleMarkerList visit state (US2)', () => {
     );
     expect(html.match(/data-testid="marker"/g)).toHaveLength(30);
     expect(html).not.toMatch(/data-icon-key="[a-z]+-visitado-\d"/);
+  });
+});
+
+describe('CastleMarkerList conservation and difficulty (US4)', () => {
+  const all = () => useCastleStore.getState().castles;
+
+  it('uses the ruins artwork for the castle in ruins', () => {
+    const ruin = all().find((c) => c.conservationState === ConservationState.Ruina);
+    if (!ruin) throw new Error('dataset has no castle in ruins');
+    const html = renderToStaticMarkup(<CastleMarkerList castles={[ruin]} visitedIds={new Set()} />);
+    expect(html).toMatch(/data-icon-key="ruinas-nao-visitado-\d"/);
+  });
+
+  it.each([
+    ['fácil', '32,42'],
+    ['moderado', '40,52'],
+    ['difícil', '54,70'],
+  ] as const)('sizes a %s castle as %s', (difficulty, expectedSize) => {
+    const castle = all().find((c) => c.difficulty === difficulty);
+    if (!castle) throw new Error(`dataset has no ${difficulty} castle`);
+    const html = renderToStaticMarkup(<CastleMarkerList castles={[castle]} visitedIds={new Set()} />);
+    expect(html).toContain(`data-icon-size="${expectedSize}"`);
   });
 });

@@ -122,6 +122,21 @@ needs Leaflet replaced in tests is the component test. `CastleMarkers.test.tsx` 
 
 No constitution violations, so nothing to justify.
 
+**Constitution VII (design-taste-frontend) deviations.** The skill is written for company
+websites. Its page-level rules do not fit an in-map marker popup, so they are recorded here
+instead of applied (Principle VII: deviations go in this section).
+
+| Skill rule | Applied to the popup? | Why not |
+|---|---|---|
+| Text contrast | Yes: 4.5:1 WCAG AA, checked in `CastlePopupContent.test.tsx` | — |
+| No violet or lavender | Yes: palette is gold on dark brown (`src/utils/mapPalette.ts`) | — |
+| One heading scale, no captions | Yes: one `h3` and one line of text, no captions | — |
+| Hero, sections, one section per screen, equal edges | No | Page layout rules; the popup is a single small card. |
+| Real photographs, full-colour icons, shader scenes | No | No imagery in the popup; the marker artwork is the existing project asset. |
+| Hover lift, photo zoom, dealt moments, motion layer | No | The popup has no linked cards or photos. Leaflet's own close button is unchanged. |
+| Font loading | No | Uses the system `Georgia, serif` stack; no new font is loaded, avoiding a new dependency. |
+| Tap size 44px | No | The popup has no controls of its own; the marker tap target is the existing marker size. |
+
 Known risk: component tests check what is rendered, not interaction. Live updates after a visit
 are checked by rendering again after updating the store; the actual re-render in the browser is
 checked manually ([quickstart.md](./quickstart.md) step 4).

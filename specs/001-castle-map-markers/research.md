@@ -22,7 +22,9 @@ All unknowns from the Technical Context are resolved below.
 - **Decision**: Use `L.divIcon`, whose HTML is a single
   `<img src alt onerror="this.onerror=null;this.src='<fallback>'">`. The fallback is Leaflet's
   bundled default `marker-icon.png`, which `main.tsx` already imports. Cache icons in a `Map` by
-  `${conservation}-${visit}-${size}` (27 at most).
+  castle id plus `iconKey` (`${conservation}-${visit}-${size}`), at most 90 entries (30 castles ×
+  3 visit states). The per-castle key is needed because the icon's alt text embeds the castle
+  name; see tasks.md T013.
 - **Rationale**: `L.icon` gives no hook for image errors. `divIcon` lets the `<img>` swap itself
   and carry an accessible `alt`. Caching avoids rebuilding icons on every re-render.
 - **Alternatives considered**: `L.icon` with an `error` listener attached after the marker is

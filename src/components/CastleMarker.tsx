@@ -52,7 +52,7 @@ export const CastleMarker = ({ castle, visitState }: CastleMarkerProps) => {
       icon={icon}
       title={spec.label}
     >
-      <Popup>
+      <Popup className="castellum-popup">
         <CastlePopupContent name={castle.name} visitState={visitState} />
       </Popup>
     </Marker>

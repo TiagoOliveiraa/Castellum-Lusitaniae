@@ -36,8 +36,8 @@ vi.mock('react-leaflet', () => ({
       createElement('div', { dangerouslySetInnerHTML: { __html: props.icon.options.html } }),
       props.children
     ),
-  Popup: (props: { children?: ReactNode }) =>
-    createElement('div', { 'data-testid': 'popup' }, props.children),
+  Popup: (props: { className?: string; children?: ReactNode }) =>
+    createElement('div', { 'data-testid': 'popup', className: props.className }, props.children),
 }));
 
 const guimaraes: Castle = {
@@ -76,6 +76,7 @@ describe('CastleMarker', () => {
     );
 
     expect(html).toContain('data-testid="popup"');
+    expect(html).toContain('class="castellum-popup"');
     expect(html).toContain('Castelo de Guimarães');
     expect(html).toContain('Por visitar');
   });

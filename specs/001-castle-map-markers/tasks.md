@@ -233,7 +233,7 @@ green and no location prompt appears (quickstart.md step 6).
 
 ### Tests for User Story 3 (write first, confirm they FAIL) ⚠️
 
-- [ ] T021 [P] [US3] Add failing tests to `src/utils/markers.test.ts`:
+- [X] T021 [P] [US3] Add failing tests to `src/utils/markers.test.ts`:
   - `distanceInMeters` returns 0 for the same point, and about 15.7 km (± 2 %) from
     (41.4478, -8.2902) to (41.5454, -8.4265);
   - `NEARBY_DISTANCE_M === 1000`;
@@ -243,7 +243,7 @@ green and no location prompt appears (quickstart.md step 6).
 
 ### Implementation for User Story 3
 
-- [ ] T022 [US3] In `src/utils/markers.ts`:
+- [X] T022 [US3] In `src/utils/markers.ts`:
   - add `NEARBY_DISTANCE_M` and a haversine `distanceInMeters` (Earth radius 6 371 000 m);
   - extend `getVisitState` with the `nearby` branch.
   Leave `CastleMarkers` unchanged so that no location is passed. Run T021 and confirm it passes.
@@ -265,7 +265,7 @@ does not break TDD, because the behaviour under test already has a test that was
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T023 [US4] Add tests to `src/components/CastleMarkers.test.tsx`:
+- [X] T023 [US4] Add tests to `src/components/CastleMarkers.test.tsx`:
   - the castle whose `conservationState` is `Ruína` renders with an icon key starting with
     `ruinas-` (data-model.md Castle.conservationState, ConservationKey);
   - markers for `fácil`, `moderado` and `difícil` castles receive `iconSize` widths 32, 40 and
@@ -377,3 +377,12 @@ Recorded by T001 (before any change):
 - `npm run lint`: FAIL. `src/pages/Map.tsx:153` `'getMarkerIcon' is assigned a value but never used`. Resolved by T015.
 - `npm run build`: FAIL. `src/pages/Map.tsx(153,7): TS6133 'getMarkerIcon' is declared but its value is never read`. Resolved by T015.
 - `npm run test`: PASS, 7 tests (existing `src/utils/xp.test.ts`).
+
+## Phase 8: Convergence
+
+Appended by `/speckit-converge` (checked against spec.md, plan.md, tasks.md and constitution v1.2.0).
+Ordered by severity.
+
+- [X] T028 Apply `.claude/skills/design-taste-frontend/SKILL.md` to the marker popup and marker styling in `src/components/CastlePopupContent.tsx` and `src/components/CastleMarker.tsx`: replace Leaflet's default white popup with the dark-and-gold medieval palette used by the map controls in `src/pages/Map.tsx`, and record each skill rule that does not fit an in-map popup as a deviation in `specs/001-castle-map-markers/plan.md` Complexity Tracking per Constitution VII; FR-010 (contradicts)
+- [X] T029 Update `specs/001-castle-map-markers/research.md` R2 so the icon cache is keyed by castle id plus `iconKey`, matching the deviation recorded in T013 and implemented in `src/components/CastleMarker.tsx`; plan: R2 (contradicts)
+- [X] T030 Remove the `console.log` click handler on the Portugal guard in `src/pages/Map.tsx` (line 160), or document why it stays; spec scope: none of FR-001 to FR-012 (unrequested)
