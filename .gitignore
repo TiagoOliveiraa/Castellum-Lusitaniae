@@ -31,3 +31,6 @@ __pycache__/
 .agents/
 .claude/skills/design-taste-frontend/
 .claude/skills/find-skills
+
+# Personal Claude instructions (not versioned)
+CLAUDE.md
