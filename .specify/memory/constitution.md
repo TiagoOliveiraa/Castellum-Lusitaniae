@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.0 → 1.1.0 (MINOR: new principle added; others unchanged, renumbered only)
+- Version change: 1.1.0 -> 1.2.0 (MINOR: new principle VII for taste-skill design guidance)
 - Added principles:
   - I. Test-Driven Development (NON-NEGOTIABLE)
 - Renumbered principles (content unchanged):
@@ -99,6 +99,15 @@ Rationale: every dependency adds bundle size, upgrade work and supply-chain risk
 
 Rationale: this is a client-only app whose bundle and repository are effectively public.
 
+### VII. Frontend Design Follows the taste-skill
+
+- All UI design and implementation (components, pages, layouts, styling and visual effects) MUST follow the `design-taste-frontend` skill (`.claude/skills/design-taste-frontend/SKILL.md`).
+- The skill MUST be applied during `/speckit-implement` and whenever UI is written or changed. Plans and tasks that introduce UI SHOULD reference it.
+- Where the skill recommends a library that is not already in the stack, Principle V applies: no dependency may be added without maintainer approval.
+- Where the skill conflicts with an existing convention in this constitution (e.g. styled-components, Radix Themes), this constitution wins and the deviation MUST be recorded in the plan's Complexity Tracking section.
+
+Rationale: consistent, deliberate visual design across the app is part of the product; the skill keeps UI decisions uniform instead of ad hoc.
+
 ## Technology Stack & Constraints
 
 - Language: TypeScript (`~6.0`), bundled with Vite.
@@ -143,4 +152,4 @@ Rationale: this is a client-only app whose bundle and repository are effectively
 - Every PR review MUST check compliance with these principles; any justified deviation MUST be
   recorded in the plan's Complexity Tracking section.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-27 | **Last Amended**: 2026-11-27
+**Version**: 1.2.0 | **Ratified**: 2026-11-27 | **Last Amended**: 2026-12-09
