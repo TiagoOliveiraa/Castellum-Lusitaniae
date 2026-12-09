@@ -4,3 +4,4 @@ export { useVisitStore } from './useVisitStore';
 export { useQuestStore } from './useQuestStore';
 export { useAchievementStore } from './useAchievementStore';
 export type { Castle, Player, Visit, VisitMethod, Quest, Achievement } from './types';
+export { ConservationState } from './types';

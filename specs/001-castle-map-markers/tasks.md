@@ -41,9 +41,12 @@ packages ([research.md](./research.md) R1).
   Type the stand-ins with explicit prop types; don't use `any` (Principle II).
 - **Store state**: before each test, reset stores with
   `useVisitStore.setState({ visited: [] })`.
-- **localStorage**: Node 22 has no `localStorage`, so Zustand `persist` runs in memory. Tests
-  that need real persistence stub it with `vi.stubGlobal('localStorage', …)` before
-  dynamically importing the store.
+- **localStorage**: Node has no `window` or `localStorage`. Zustand's `persist` detects this and
+  turns persistence off entirely (`ssrSafe` in `zustand/esm/middleware.mjs`), so nothing is
+  stored and `store.persist` is undefined. Tests that need persistence stub both
+  `vi.stubGlobal('window', { localStorage })` and `vi.stubGlobal('localStorage', …)` before
+  dynamically importing the store (corrected during US2; the original note said persist "runs in
+  memory", which was wrong).
 
 ---
 
@@ -51,10 +54,10 @@ packages ([research.md](./research.md) R1).
 
 **Purpose**: Record the starting state and make the types needed by everything else available.
 
-- [ ] T001 Record the baseline: run `npm run lint`, `npm run test` and `npm run build`, and write
+- [X] T001 Record the baseline: run `npm run lint`, `npm run test` and `npm run build`, and write
   any failures that already exist (not caused by this feature) under "Baseline" at the end of
   `specs/001-castle-map-markers/tasks.md`.
-- [ ] T002 Export the `ConservationState` enum in `src/store/types.ts`, and re-export it from
+- [X] T002 Export the `ConservationState` enum in `src/store/types.ts`, and re-export it from
   `src/store/index.ts` (data-model.md Castle.conservationState). Change nothing else in the type.
 
 ---
@@ -68,7 +71,7 @@ packages ([research.md](./research.md) R1).
 
 ### Tests (write first, confirm they FAIL)
 
-- [ ] T003 [P] Write failing tests in `src/utils/markers.test.ts` for:
+- [X] T003 [P] Write failing tests in `src/utils/markers.test.ts` for:
   - `getConservationKey` mapping all three values (data-model.md ConservationKey,
     Castle.conservationState);
   - `getMarkerSize` returning the three sizes and anchors, with the smallest width ≥ 32
@@ -77,16 +80,16 @@ packages ([research.md](./research.md) R1).
   - `getMarkerSpec` returning `iconKey`, `iconUrl`, `size`, `iconAnchor`, `popupAnchor` and
     `label` as in data-model.md MarkerSpec, for `Castelo de Guimarães` (`moderado`,
     `Conservado`, `visitado`). Expect `label` = `Castelo de Guimarães — Visitado`.
-- [ ] T004 [P] Write failing tests in `src/utils/markerArtwork.test.ts`: `MARKER_ARTWORK` has all
+- [X] T004 [P] Write failing tests in `src/utils/markerArtwork.test.ts`: `MARKER_ARTWORK` has all
   9 combinations (data-model.md ConservationKey × VisitState), each a non-empty string, and all
   9 are distinct.
 
 ### Implementation
 
-- [ ] T005 [P] Create `src/utils/markerArtwork.ts`. It statically imports the nine
+- [X] T005 [P] Create `src/utils/markerArtwork.ts`. It statically imports the nine
   `src/assets/marker-<conservation>-<visit>.svg` files and exports `MARKER_ARTWORK`
   (research R3; data-model.md VisitState, ConservationKey). Run T004 and confirm it passes.
-- [ ] T006 Create `src/utils/markers.ts` with:
+- [X] T006 Create `src/utils/markers.ts` with:
   - the types `VisitState`, `ConservationKey` and `LatLng`;
   - `getConservationKey`, `getMarkerSize`, `getVisitStateLabel` and `getMarkerSpec`, with the
     signatures in contracts/marker-components.md.
@@ -110,15 +113,15 @@ each castle, and the popup shows the name plus "Por visitar" (quickstart.md step
 
 ### Tests for User Story 1 (write first, confirm they FAIL) ⚠️
 
-- [ ] T007 [P] [US1] Write a failing test in `src/store/useCastleStore.test.ts`:
+- [X] T007 [P] [US1] Write a failing test in `src/store/useCastleStore.test.ts`:
   - the initial `castles` has 30 items, with ids equal to those in `src/data/castles.json`;
   - every item has numeric `coordinates.lat` and `coordinates.lng` (data-model.md Castle.id,
     Castle.coordinates).
-- [ ] T008 [P] [US1] Write a failing test in `src/components/CastlePopupContent.test.tsx`.
+- [X] T008 [P] [US1] Write a failing test in `src/components/CastlePopupContent.test.tsx`.
   Rendering `name="Castelo de Guimarães"` with `visitState="nao-visitado"` outputs a heading
   containing the name and the text "Por visitar" (data-model.md Castle.name, "Visit-state
   labels").
-- [ ] T009 [P] [US1] Write a failing test in `src/components/CastleMarker.test.tsx`, using the
+- [X] T009 [P] [US1] Write a failing test in `src/components/CastleMarker.test.tsx`, using the
   Leaflet stand-ins. Rendering one castle:
   - outputs one `data-testid="marker"` whose `data-lat` / `data-lng` equal
     `castle.coordinates` (data-model.md Castle.coordinates);
@@ -129,31 +132,32 @@ each castle, and the popup shows the name plus "Por visitar" (quickstart.md step
     (data-model.md MarkerSpec);
   - has an `html` containing an `<img>` with `src` = `iconUrl`, `alt` = label, and an `onerror`
     that swaps to the fallback URL (FR-011, research R2).
-- [ ] T010 [P] [US1] Write a failing test in `src/components/CastleMarkers.test.tsx`, using the
+- [X] T010 [P] [US1] Write a failing test in `src/components/CastleMarkers.test.tsx`, using the
   Leaflet stand-ins and an empty visit store:
   - rendering outputs exactly 30 markers, one per castle id (data-model.md Castle.id);
   - all of them have the `nao-visitado` icon key.
 
 ### Implementation for User Story 1
 
-- [ ] T011 [US1] In `src/store/useCastleStore.ts`, set the initial `castles` to the
+- [X] T011 [US1] In `src/store/useCastleStore.ts`, set the initial `castles` to the
   `src/data/castles.json` list typed as `Castle[]`, without `any`, and keep `setCastles`
   (research R6). Run T007 and confirm it passes.
-- [ ] T012 [P] [US1] Create `src/components/CastlePopupContent.tsx`, a named-export function
+- [X] T012 [P] [US1] Create `src/components/CastlePopupContent.tsx`, a named-export function
   component with the props from contracts/marker-components.md. Run T008 and confirm it passes.
-- [ ] T013 [US1] Create `src/components/CastleMarker.tsx`:
+- [X] T013 [US1] Create `src/components/CastleMarker.tsx`:
   - it builds an `L.divIcon` from `getMarkerSpec`, using `className` = `iconKey`, and caches
-    icons in a module-level `Map` keyed by `iconKey`;
+    icons in a module-level `Map` keyed by castle id + `iconKey` (the icon's alt text embeds the
+    castle name, so a per-`iconKey` cache would show the wrong name; deviation from research R2);
   - the `<img>` gets `onerror` falling back to `leaflet/dist/images/marker-icon.png`
     (research R2);
   - it renders a react-leaflet `Marker` with `title` = label and a `Popup` containing
     `CastlePopupContent`.
   Run T009 and confirm it passes. Depends on T012.
-- [ ] T014 [US1] Create `src/components/CastleMarkers.tsx`. It reads `castles` from
+- [X] T014 [US1] Create `src/components/CastleMarkers.tsx`. It reads `castles` from
   `useCastleStore` and renders one `CastleMarker` per castle, keyed by id. For now it passes
   `visitState="nao-visitado"` for every castle (US2 replaces this). Run T010 and confirm it
   passes. Depends on T011 and T013.
-- [ ] T015 [US1] In `src/pages/Map.tsx`:
+- [X] T015 [US1] In `src/pages/Map.tsx`:
   - render `<CastleMarkers />` inside `FullMap`;
   - delete the local `getMarkerIcon`, `MARKER_SIZES` and the `Conservation`, `VisitState` and
     `Difficulty` types (contracts/marker-components.md "Changed modules").
@@ -173,17 +177,22 @@ others are grey, and this survives a reload (quickstart.md step 4).
 
 ### Tests for User Story 2 (write first, confirm they FAIL) ⚠️
 
-- [ ] T016 [P] [US2] Add failing tests to `src/utils/markers.test.ts` for `getVisitState`
+- [X] T016 [P] [US2] Add failing tests to `src/utils/markers.test.ts` for `getVisitState`
   without a location:
   - it returns `visitado` when `castle.id` is in `visitedIds`, and `nao-visitado` otherwise
     (data-model.md VisitState, Visit.castleId);
   - an id in `visitedIds` that matches no castle doesn't affect other castles.
-- [ ] T017 [P] [US2] Add failing tests to `src/components/CastleMarkers.test.tsx`:
+- [X] T017 [P] [US2] Add failing tests to `src/components/CastleMarkers.test.tsx`:
   - with `useVisitStore.getState().visit('1', 'manual')` called before rendering, castle `1`
     has the `visitado` icon key and the other 29 have `nao-visitado`;
   - rendering again after `visit('2', 'manual')` shows castle `2` as `visitado` (FR-005);
   - a visit for an unknown id `'999'` still renders exactly 30 markers.
-- [ ] T018 [P] [US2] Write a failing test in `src/store/useVisitStore.test.ts`:
+  - **Deviation (US2):** these tests run on the pure `CastleMarkerList` with explicit visited
+    sets, not on the store. `renderToStaticMarkup` reads zustand's initial state
+    (`getServerSnapshot`), so a store visit never shows up in server-rendered output. Store
+    wiring is covered by the `CastleMarkers` container and checked in the browser
+    (quickstart.md step 4).
+- [X] T018 [P] [US2] Write a failing test in `src/store/useVisitStore.test.ts`:
   1. stub `localStorage` with an in-memory `Storage`, then `vi.resetModules()`;
   2. dynamically import the store and call `visit('1', 'manual')`;
   3. call `vi.resetModules()`, re-import, and await `useVisitStore.persist.rehydrate()`;
@@ -191,18 +200,23 @@ others are grey, and this survives a reload (quickstart.md step 4).
   This covers User Story 2 acceptance scenario 3. If it passes immediately because
   `useVisitStore` already persists, keep it as a regression test and record that in the task
   note.
+  **Task note:** it did not pass immediately. Zustand persist is off unless `window` exists (see
+  Testing conventions), so the test first failed with `persist` undefined. After stubbing
+  `window` and `localStorage`, it passes against the existing store, so it is a regression test.
 
 ### Implementation for User Story 2
 
-- [ ] T019 [US2] Add `getVisitState(castle, visitedIds, playerLocation?)` to
+- [X] T019 [US2] Add `getVisitState(castle, visitedIds, playerLocation?)` to
   `src/utils/markers.ts`, implementing only the `visitado` / `nao-visitado` branches for now
   (data-model.md VisitState rule steps 1 and 3). Run T016 and confirm it passes.
-- [ ] T020 [US2] Update `src/components/CastleMarkers.tsx`:
+- [X] T020 [US2] Update `src/components/CastleMarkers.tsx`:
   - select `visited` from `useVisitStore` and build a `Set` of `castleId` (data-model.md
     Visit.castleId), memoised with `useMemo`;
   - pass `getVisitState(castle, visitedIds)` to each `CastleMarker`, with no location
     (research R5).
   Run T017 and confirm it passes. Depends on T019.
+  **Implementation note:** the logic is in a new exported `CastleMarkerList` (pure, props-driven),
+  which `CastleMarkers` (store-connected) renders. See the T017 deviation above.
 
 **Checkpoint**: Visited castles are gold, update live, and persist across reloads.
 
@@ -358,4 +372,8 @@ Task: "T012 CastlePopupContent in src/components/CastlePopupContent.tsx"
 
 ## Baseline
 
-_To be filled in by T001._
+Recorded by T001 (before any change):
+
+- `npm run lint`: FAIL. `src/pages/Map.tsx:153` `'getMarkerIcon' is assigned a value but never used`. Resolved by T015.
+- `npm run build`: FAIL. `src/pages/Map.tsx(153,7): TS6133 'getMarkerIcon' is declared but its value is never read`. Resolved by T015.
+- `npm run test`: PASS, 7 tests (existing `src/utils/xp.test.ts`).

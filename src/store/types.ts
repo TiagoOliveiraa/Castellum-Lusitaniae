@@ -51,7 +51,7 @@ type OpeningHour =
     }
   | 'closed';
 
-enum ConservationState {
+export enum ConservationState {
   Ruina = 'Ruína',
   Degradado = 'Degradado',
   Conservado = 'Conservado',

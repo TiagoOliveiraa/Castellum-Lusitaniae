@@ -4,7 +4,7 @@ import type { GeoJsonObject } from 'geojson';
 import type { LeafletMouseEvent } from 'leaflet';
 import styled from 'styled-components';
 import { isInPortugal, PORTUGAL_POLYGON } from '../utils/portugal';
-import L from 'leaflet';
+import { CastleMarkers } from '../components/CastleMarkers';
 
 const TILE_URL = 'https://tiles.stadiamaps.com/tiles/stamen_watercolor/{z}/{x}/{y}.jpg';
 const ATTRIBUTION =
@@ -139,28 +139,6 @@ const FullMap = styled(MapContainer)`
   height: 100vh;
 `;
 
-type Conservation = 'conservado' | 'degradado' | 'ruinas'
-type VisitState   = 'visitado' | 'nearby' | 'nao-visitado'
-
-type Difficulty   = 1 | 2 | 3
-
-const MARKER_SIZES: Record<Difficulty, [number, number]> = {
-  1: [28, 37],
-  2: [40, 52],
-  3: [54, 70],
-}
-
-const getMarkerIcon = (conservation: Conservation, visit: VisitState, difficulty: Difficulty) =>
-  {
-    const [w, h] = MARKER_SIZES[difficulty];
-  return L.icon({
-    iconUrl: `/assets/markers/marker-${conservation}-${visit}.svg`,
-    iconSize:    [w, h],
-    iconAnchor:  [w/2, h],
-    popupAnchor: [0, -h],
-  })
-  }
-
 export const Map = () => {
   const [border, setBorder] = useState<GeoJsonObject | null>(null);
 
@@ -191,6 +169,7 @@ export const Map = () => {
           }}
         />
       )}
+      <CastleMarkers />
       <MedievalZoomControl />
       <Attribution>
         Map tiles by <a href="https://stamen.com">Stamen Design</a>, CC BY 3.0 &mdash; Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
