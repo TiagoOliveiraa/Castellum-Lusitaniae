@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import { PORTUGAL_POLYGON } from '../utils/portugal';
 import { CastleMarkers } from '../components/CastleMarkers';
 
-const TILE_URL = 'https://tiles.stadiamaps.com/tiles/stamen_watercolor/{z}/{x}/{y}.jpg';
+const TILE_URL = 'https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}.jpg';
 const ATTRIBUTION =
   'Map tiles by <a href="https://stamen.com">Stamen Design</a>, ' +
   '<a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a> &mdash; ' +
@@ -54,8 +54,12 @@ const ZoomButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 0 6px #0006, 0 2px 6px #0008;
-  transition: background 0.15s, border-color 0.15s;
+  box-shadow:
+    inset 0 0 6px #0006,
+    0 2px 6px #0008;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 
   &:first-child {
     border-radius: 4px 4px 0 0;
@@ -80,8 +84,12 @@ const MedievalZoomControl = () => {
   const map = useMap();
   return (
     <ZoomWrapper>
-      <ZoomButton onClick={() => map.zoomIn()} title="Zoom in">+</ZoomButton>
-      <ZoomButton onClick={() => map.zoomOut()} title="Zoom out">−</ZoomButton>
+      <ZoomButton onClick={() => map.zoomIn()} title="Zoom in">
+        +
+      </ZoomButton>
+      <ZoomButton onClick={() => map.zoomOut()} title="Zoom out">
+        −
+      </ZoomButton>
     </ZoomWrapper>
   );
 };
@@ -112,7 +120,9 @@ const PortugalLabelsLayer = () => {
     map.on('move zoom viewreset', updateClip);
     updateClip();
 
-    return () => { map.off('move zoom viewreset', updateClip); };
+    return () => {
+      map.off('move zoom viewreset', updateClip);
+    };
   }, [map]);
 
   return null;
@@ -124,6 +134,11 @@ const PORTUGAL_ZOOM = 7;
 const FullMap = styled(MapContainer)`
   width: 100%;
   height: 100vh;
+  background: #e9dcc0;
+
+  .leaflet-tile-pane {
+    filter: sepia(0.35) saturate(0.55) contrast(0.95);
+  }
 `;
 
 export const Map = () => {
@@ -131,12 +146,17 @@ export const Map = () => {
 
   useEffect(() => {
     fetch(PORTUGAL_GEOJSON_URL)
-      .then(r => r.json())
+      .then((r) => r.json())
       .then(setBorder);
   }, []);
 
   return (
-    <FullMap center={PORTUGAL_CENTER} zoom={PORTUGAL_ZOOM} zoomControl={false} attributionControl={false}>
+    <FullMap
+      center={PORTUGAL_CENTER}
+      zoom={PORTUGAL_ZOOM}
+      zoomControl={false}
+      attributionControl={false}
+    >
       <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
       <TileLayer
         url="https://tiles.stadiamaps.com/tiles/stamen_toner_labels/{z}/{x}/{y}.png"
@@ -158,7 +178,8 @@ export const Map = () => {
       <CastleMarkers />
       <MedievalZoomControl />
       <Attribution>
-        Map tiles by <a href="https://stamen.com">Stamen Design</a>, CC BY 3.0 &mdash; Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+        Map tiles by <a href="https://stamen.com">Stamen Design</a>, CC BY 3.0 &mdash; Map data
+        &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
       </Attribution>
     </FullMap>
   );

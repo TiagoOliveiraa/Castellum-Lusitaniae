@@ -386,3 +386,11 @@ Ordered by severity.
 - [X] T028 Apply `.claude/skills/design-taste-frontend/SKILL.md` to the marker popup and marker styling in `src/components/CastlePopupContent.tsx` and `src/components/CastleMarker.tsx`: replace Leaflet's default white popup with the dark-and-gold medieval palette used by the map controls in `src/pages/Map.tsx`, and record each skill rule that does not fit an in-map popup as a deviation in `specs/001-castle-map-markers/plan.md` Complexity Tracking per Constitution VII; FR-010 (contradicts)
 - [X] T029 Update `specs/001-castle-map-markers/research.md` R2 so the icon cache is keyed by castle id plus `iconKey`, matching the deviation recorded in T013 and implemented in `src/components/CastleMarker.tsx`; plan: R2 (contradicts)
 - [X] T030 Remove the `console.log` click handler on the Portugal guard in `src/pages/Map.tsx` (line 160), or document why it stays; spec scope: none of FR-001 to FR-012 (unrequested)
+
+## Phase 9: Convergence
+
+Appended by `/speckit-converge` (checked against spec.md, plan.md, tasks.md and constitution v1.2.0).
+Ordered by severity.
+
+- [ ] T031 Run `npx prettier --write` on the feature's touched files (`src/components/CastleMarker.tsx`, `src/components/CastleMarkers.tsx`, `src/components/CastlePopupContent.tsx`, their three `*.test.tsx` files, `src/utils/markers.test.ts`, `src/store/types.ts`, `src/index.css` and `src/pages/Map.tsx`), then confirm `npm run format:check` passes for them and `npm run test` stays green; T025 (Constitution Quality Gates, format:check SHOULD pass) (partial)
+- [ ] T032 Make the popup chrome colours in `src/index.css` (`.castellum-popup`) come from `POPUP_PALETTE` in `src/utils/mapPalette.ts`, or record the duplicated values in `specs/001-castle-map-markers/plan.md` Complexity Tracking, so the contrast test covers the colours actually rendered; FR-010 and T028 (partial)
