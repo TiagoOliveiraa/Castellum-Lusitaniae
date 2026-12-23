@@ -7,7 +7,14 @@ import { CastleMarker } from './CastleMarker';
 
 // Leaflet cannot be loaded in the Vitest node environment (it reads document.documentElement),
 // so both packages are replaced with lightweight stand-ins. See research.md R1.
-type StandInIcon = { options: { className: string; iconSize: [number, number]; iconAnchor: [number, number]; html: string } };
+type StandInIcon = {
+  options: {
+    className: string;
+    iconSize: [number, number];
+    iconAnchor: [number, number];
+    html: string;
+  };
+};
 
 vi.mock('leaflet', () => ({
   default: {
@@ -20,6 +27,7 @@ vi.mock('react-leaflet', () => ({
     position: [number, number];
     title: string;
     icon: StandInIcon;
+    eventHandlers?: { click?: () => void };
     children?: ReactNode;
   }) =>
     createElement(
@@ -31,13 +39,12 @@ vi.mock('react-leaflet', () => ({
         'data-icon-key': props.icon.options.className,
         'data-icon-size': props.icon.options.iconSize.join(','),
         'data-icon-anchor': props.icon.options.iconAnchor.join(','),
+        'data-has-click': typeof props.eventHandlers?.click === 'function',
         title: props.title,
       },
       createElement('div', { dangerouslySetInnerHTML: { __html: props.icon.options.html } }),
       props.children
     ),
-  Popup: (props: { className?: string; children?: ReactNode }) =>
-    createElement('div', { 'data-testid': 'popup', className: props.className }, props.children),
 }));
 
 const guimaraes: Castle = {
@@ -67,18 +74,24 @@ describe('CastleMarker', () => {
     expect(html.match(/data-testid="marker"/g)).toHaveLength(1);
     expect(html).toContain('data-lat="41.4478"');
     expect(html).toContain('data-lng="-8.2902"');
-    expect(html).toContain('title="Castelo de Guimarães — Por visitar"');
+    expect(html).toContain('title="Castelo de Guimarães — Not visited"');
   });
 
-  it('renders the popup content with the castle name and visit state', () => {
+  it('renders no Leaflet popup, because the detail panel is the only surface', () => {
     const html = renderToStaticMarkup(
       <CastleMarker castle={guimaraes} visitState="nao-visitado" />
     );
 
-    expect(html).toContain('data-testid="popup"');
-    expect(html).toContain('class="castellum-popup"');
-    expect(html).toContain('Castelo de Guimarães');
-    expect(html).toContain('Por visitar');
+    expect(html).not.toContain('castellum-popup');
+    expect(html).not.toContain('data-testid="popup"');
+  });
+
+  it('wires a click handler on the marker so clicking it selects the castle', () => {
+    const html = renderToStaticMarkup(
+      <CastleMarker castle={guimaraes} visitState="nao-visitado" />
+    );
+
+    expect(html).toContain('data-has-click="true"');
   });
 
   it('builds a divIcon with the size and anchors for the castle difficulty', () => {
@@ -98,7 +111,7 @@ describe('CastleMarker', () => {
 
     // The icon HTML is injected from the stand-in; the raw markup is visible in the output.
     expect(html).toContain('<img');
-    expect(html).toContain('alt="Castelo de Guimarães — Por visitar"');
+    expect(html).toContain('alt="Castelo de Guimarães — Not visited"');
     expect(html).toContain('src="');
     expect(html).toContain('onerror=');
   });

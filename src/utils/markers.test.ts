@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Castle } from '../store/types';
-import {
-  ConservationState,
-  HistoricalPeriod,
-  Region,
-} from '../store/types';
+import { ConservationState, HistoricalPeriod, Region } from '../store/types';
 import {
   getConservationKey,
   getMarkerSize,
@@ -68,9 +64,9 @@ describe('getMarkerSize', () => {
 
 describe('getVisitStateLabel', () => {
   it('returns the pt-PT label for each visit state', () => {
-    expect(getVisitStateLabel('visitado')).toBe('Visitado');
-    expect(getVisitStateLabel('nearby')).toBe('Perto de ti');
-    expect(getVisitStateLabel('nao-visitado')).toBe('Por visitar');
+    expect(getVisitStateLabel('visitado')).toBe('Visited');
+    expect(getVisitStateLabel('nearby')).toBe('Nearby');
+    expect(getVisitStateLabel('nao-visitado')).toBe('Not visited');
   });
 });
 
@@ -84,7 +80,7 @@ describe('getMarkerSpec', () => {
     expect(spec.size).toEqual([40, 52]);
     expect(spec.iconAnchor).toEqual([20, 50]);
     expect(spec.popupAnchor).toEqual([0, -50]);
-    expect(spec.label).toBe('Castelo de Guimarães — Visitado');
+    expect(spec.label).toBe('Castelo de Guimarães — Visited');
   });
 
   it('uses the ruins artwork for a castle in ruins', () => {
@@ -126,7 +122,9 @@ describe('getVisitState (without location)', () => {
 
 describe('distanceInMeters', () => {
   it('returns 0 for the same point', () => {
-    expect(distanceInMeters({ lat: 41.4478, lng: -8.2902 }, { lat: 41.4478, lng: -8.2902 })).toBe(0);
+    expect(distanceInMeters({ lat: 41.4478, lng: -8.2902 }, { lat: 41.4478, lng: -8.2902 })).toBe(
+      0
+    );
   });
 
   it('returns about 15.7 km from Guimarães to Braga city centre', () => {

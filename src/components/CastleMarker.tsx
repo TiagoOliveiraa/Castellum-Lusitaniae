@@ -1,9 +1,9 @@
 import L from 'leaflet';
-import { Marker, Popup } from 'react-leaflet';
+import { Marker } from 'react-leaflet';
 import defaultMarkerUrl from 'leaflet/dist/images/marker-icon.png';
 import type { Castle } from '../store/types';
+import { useCastleSelectionStore } from '../store/useCastleSelectionStore';
 import { getMarkerSpec, type MarkerSpec, type VisitState } from '../utils/markers';
-import { CastlePopupContent } from './CastlePopupContent';
 
 type CastleMarkerProps = {
   castle: Castle;
@@ -45,16 +45,14 @@ const getIcon = (castle: Castle, spec: MarkerSpec): L.DivIcon => {
 export const CastleMarker = ({ castle, visitState }: CastleMarkerProps) => {
   const spec = getMarkerSpec(castle, visitState);
   const icon = getIcon(castle, spec);
+  const select = useCastleSelectionStore((state) => state.select);
 
   return (
     <Marker
       position={[castle.coordinates.lat, castle.coordinates.lng]}
       icon={icon}
       title={spec.label}
-    >
-      <Popup className="castellum-popup">
-        <CastlePopupContent name={castle.name} visitState={visitState} />
-      </Popup>
-    </Marker>
+      eventHandlers={{ click: () => select(castle.id) }}
+    />
   );
 };

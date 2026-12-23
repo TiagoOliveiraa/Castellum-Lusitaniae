@@ -4,6 +4,8 @@ import type { GeoJsonObject } from 'geojson';
 import styled from 'styled-components';
 import { PORTUGAL_POLYGON } from '../utils/portugal';
 import { CastleMarkers } from '../components/CastleMarkers';
+import { MapPanSync } from '../components/MapPanSync';
+import { CastleDetailPanel } from '../components/CastleDetailPanel';
 
 const TILE_URL = 'https://tiles.stadiamaps.com/tiles/stamen_terrain/{z}/{x}/{y}.jpg';
 const ATTRIBUTION =
@@ -151,36 +153,40 @@ export const Map = () => {
   }, []);
 
   return (
-    <FullMap
-      center={PORTUGAL_CENTER}
-      zoom={PORTUGAL_ZOOM}
-      zoomControl={false}
-      attributionControl={false}
-    >
-      <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
-      <TileLayer
-        url="https://tiles.stadiamaps.com/tiles/stamen_toner_labels/{z}/{x}/{y}.png"
-        opacity={0.6}
-        pane="labelsPane"
-      />
-      <PortugalLabelsLayer />
-      {border && (
-        <GeoJSON
-          data={border}
-          pathOptions={{
-            color: '#C9A84C',
-            weight: 2.5,
-            fillColor: '#C9A84C',
-            fillOpacity: 0.08,
-          }}
+    <>
+      <FullMap
+        center={PORTUGAL_CENTER}
+        zoom={PORTUGAL_ZOOM}
+        zoomControl={false}
+        attributionControl={false}
+      >
+        <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
+        <TileLayer
+          url="https://tiles.stadiamaps.com/tiles/stamen_toner_labels/{z}/{x}/{y}.png"
+          opacity={0.6}
+          pane="labelsPane"
         />
-      )}
-      <CastleMarkers />
-      <MedievalZoomControl />
-      <Attribution>
-        Map tiles by <a href="https://stamen.com">Stamen Design</a>, CC BY 3.0 &mdash; Map data
-        &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
-      </Attribution>
-    </FullMap>
+        <PortugalLabelsLayer />
+        {border && (
+          <GeoJSON
+            data={border}
+            pathOptions={{
+              color: '#C9A84C',
+              weight: 2.5,
+              fillColor: '#C9A84C',
+              fillOpacity: 0.08,
+            }}
+          />
+        )}
+        <CastleMarkers />
+        <MapPanSync />
+        <MedievalZoomControl />
+        <Attribution>
+          Map tiles by <a href="https://stamen.com">Stamen Design</a>, CC BY 3.0 &mdash; Map data
+          &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+        </Attribution>
+      </FullMap>
+      <CastleDetailPanel />
+    </>
   );
 };

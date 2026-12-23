@@ -26,9 +26,9 @@ const MARKER_SIZE_BY_DIFFICULTY: Record<Difficulty, { index: number; size: [numb
 };
 
 const VISIT_STATE_LABEL: Record<VisitState, string> = {
-  visitado: 'Visitado',
-  nearby: 'Perto de ti',
-  'nao-visitado': 'Por visitar',
+  visitado: 'Visited',
+  nearby: 'Nearby',
+  'nao-visitado': 'Not visited',
 };
 
 export function getConservationKey(state: ConservationState): ConservationKey {
