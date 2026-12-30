@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { ServerStyleSheet } from 'styled-components';
 import { CastleDetailPanelView } from './CastleDetailPanel';
 import { useCastleStore } from '../store/useCastleStore';
 
@@ -34,5 +35,39 @@ describe('CastleDetailPanelView', () => {
 
   it('is inert while closed so keyboard focus cannot reach it', () => {
     expect(render({ castle: guimaraes, isOpen: false })).toContain('inert');
+  });
+});
+
+describe('CastleDetailPanelView corners', () => {
+  const renderCss = (isPhone: boolean) => {
+    const sheet = new ServerStyleSheet();
+    try {
+      renderToStaticMarkup(
+        sheet.collectStyles(
+          <CastleDetailPanelView
+            castle={null}
+            visitState="nao-visitado"
+            isOpen
+            isPhone={isPhone}
+            now={now}
+            onClose={() => undefined}
+          />
+        )
+      );
+      return sheet.getStyleTags();
+    } finally {
+      sheet.seal();
+    }
+  };
+
+  it('rounds only the top-left and bottom-left corners on desktop', () => {
+    expect(renderCss(false)).toMatch(/border-radius:\s*12px 0 0 12px/);
+  });
+
+  it('keeps only the top corners rounded on phones', () => {
+    const css = renderCss(true);
+
+    expect(css).toMatch(/border-radius:\s*12px 12px 0 0/);
+    expect(css).not.toMatch(/border-radius:\s*12px 0 0 12px/);
   });
 });

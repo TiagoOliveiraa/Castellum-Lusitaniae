@@ -6,6 +6,7 @@ import { useCastleStore } from '../store/useCastleStore';
 import { useVisitStore } from '../store/useVisitStore';
 import type { Castle } from '../store/types';
 import { DESKTOP_PANEL_WIDTH_PX } from '../utils/detailLayout';
+import { PANEL_PALETTE } from '../utils/castleDetailPalette';
 import { getVisitState, type VisitState } from '../utils/markers';
 import { CastleDetailView } from './CastleDetailView';
 
@@ -17,6 +18,8 @@ const Panel = styled.aside<PanelProps>`
   overflow-y: auto;
   background: #1a1209;
   color: #e8d9b0;
+  scrollbar-width: thin;
+  scrollbar-color: ${PANEL_PALETTE.title}66 transparent;
   transition: transform 300ms ease;
 
   ${({ $phone, $open }) =>
@@ -34,8 +37,10 @@ const Panel = styled.aside<PanelProps>`
           top: 0;
           right: 0;
           bottom: 0;
+          overflow: hidden;
           width: ${DESKTOP_PANEL_WIDTH_PX}px;
           border-left: 1px solid #c9a84c66;
+          border-radius: 12px 0 0 12px;
           transform: translateX(${$open ? '0' : '100%'});
         `}
 

@@ -16,6 +16,7 @@ describe('CastleImage', () => {
   it('renders a placeholder and no img when there is no source', () => {
     const html = renderToStaticMarkup(<CastleImage alt="Castelo de Guimarães" />);
     expect(html).toContain('data-testid="castle-image-placeholder"');
+    expect(html).toContain('lucide-castle');
     expect(html).not.toContain('<img');
   });
 });

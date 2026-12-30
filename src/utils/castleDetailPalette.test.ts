@@ -22,6 +22,7 @@ describe('castleDetailPalette contrast', () => {
   it('keeps the title and body text at WCAG AA on the panel ground', () => {
     expect(contrastRatio(PANEL_PALETTE.title, PANEL_PALETTE.ground)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(PANEL_PALETTE.text, PANEL_PALETTE.ground)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(PANEL_PALETTE.muted, PANEL_PALETTE.ground)).toBeGreaterThanOrEqual(4.5);
   });
 
   it('keeps the open and closed colours at WCAG AA on the panel ground', () => {

@@ -1,5 +1,6 @@
 import type { VisitState } from '../utils/markers';
 import { getVisitStateLabel } from '../utils/markers';
+import { PANEL_SERIF } from '../utils/castleDetailPalette';
 import { POPUP_PALETTE } from '../utils/mapPalette';
 
 type CastlePopupContentProps = {
@@ -9,11 +10,21 @@ type CastlePopupContentProps = {
 
 export const CastlePopupContent = ({ name, visitState }: CastlePopupContentProps) => {
   return (
-    <div style={{ fontFamily: 'Georgia, serif' }}>
-      <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: POPUP_PALETTE.title }}>
+    <div>
+      <h2
+        style={{
+          margin: 0,
+          fontFamily: PANEL_SERIF,
+          fontSize: 24,
+          lineHeight: 1.25,
+          fontWeight: 700,
+          textWrap: 'balance',
+          color: POPUP_PALETTE.title,
+        }}
+      >
         {name}
-      </h3>
-      <p style={{ margin: '4px 0 0', fontSize: 13, color: POPUP_PALETTE.label }}>
+      </h2>
+      <p style={{ margin: '6px 0 0', fontSize: 14, color: POPUP_PALETTE.label }}>
         {getVisitStateLabel(visitState)}
       </p>
     </div>

@@ -1,4 +1,5 @@
-import { STATUS_COLOUR } from '../utils/castleDetailPalette';
+import { Clock } from 'lucide-react';
+import { PANEL_PALETTE, STATUS_COLOUR } from '../utils/castleDetailPalette';
 import { WEEKDAY_NAMES, type OpeningStatus as OpeningStatusValue } from '../utils/openingHours';
 
 type OpeningStatusProps = {
@@ -30,9 +31,24 @@ const describeStatus = (status: OpeningStatusValue, now: Date) => {
 export const OpeningStatus = ({ status, now, todayHours }: OpeningStatusProps) => {
   const { text, colour } = describeStatus(status, now);
   return (
-    <div>
-      <p style={{ margin: 0, fontWeight: 700, color: colour }}>{text}</p>
-      {todayHours && <p style={{ margin: '4px 0 0', fontSize: 13 }}>{`Today: ${todayHours}`}</p>}
+    <div style={{ display: 'flex', gap: 10 }}>
+      <Clock
+        size={18}
+        strokeWidth={1.75}
+        color={colour}
+        aria-hidden="true"
+        style={{ flexShrink: 0, marginTop: 2 }}
+      />
+      <div>
+        <p style={{ margin: 0, fontSize: 15, lineHeight: 1.45, fontWeight: 600, color: colour }}>
+          {text}
+        </p>
+        {todayHours && (
+          <p style={{ margin: '2px 0 0', fontSize: 14, color: PANEL_PALETTE.muted }}>
+            {`Today: ${todayHours}`}
+          </p>
+        )}
+      </div>
     </div>
   );
 };

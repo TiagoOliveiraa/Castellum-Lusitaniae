@@ -7,12 +7,13 @@ export const CastleBadge = ({ label, colour }: CastleBadgeProps) => (
   <span
     style={{
       display: 'inline-block',
-      padding: '2px 10px',
-      border: `1px solid ${colour}`,
+      padding: '3px 10px',
+      background: `${colour}1a`,
+      border: `1px solid ${colour}4d`,
       borderRadius: 999,
       color: colour,
-      fontFamily: 'Georgia, serif',
       fontSize: 12,
+      lineHeight: 1.5,
     }}
   >
     {label}
