@@ -174,7 +174,7 @@ spec US2 is shown with that castle's data, and the link appears only where a web
 
 ### Tests for User Story 2 (write first, confirm they FAIL) ⚠️
 
-- [ ] T019 [P] [US2] Write failing tests in `src/utils/castleDetailPalette.test.ts`, using
+- [X] T019 [P] [US2] Write failing tests in `src/utils/castleDetailPalette.test.ts`, using
   `contrastRatio` from `src/utils/contrast.ts`:
   - `PANEL_PALETTE.title` and `PANEL_PALETTE.text` are at least 4.5:1 on `PANEL_PALETTE.ground`;
   - the open and closed colours are at least 4.5:1 on the ground;
@@ -182,12 +182,12 @@ spec US2 is shown with that castle's data, and the link appears only where a web
   - each conservation colour lies outside the green hue range (75°–165°) and the red range
     (under 20° or over 340°), so green and red stay reserved for status (FR-007; research.md R7).
     Compute hue in a local test helper.
-- [ ] T020 [P] [US2] Write a failing test in `src/components/CastleBadge.test.tsx`: the label is
+- [X] T020 [P] [US2] Write a failing test in `src/components/CastleBadge.test.tsx`: the label is
   rendered as text and the colour is set as the `color` style of the element.
-- [ ] T021 [P] [US2] Write a failing test in `src/components/CastleImage.test.tsx`: with `src` set
+- [X] T021 [P] [US2] Write a failing test in `src/components/CastleImage.test.tsx`: with `src` set
   it renders an `img` with that `src` and the given `alt`; with no `src` it renders no `img` and a
   placeholder element with `data-testid="castle-image-placeholder"` (spec FR-004).
-- [ ] T022 [P] [US2] Extend `src/components/CastleDetailView.test.tsx` with failing tests, for a
+- [X] T022 [P] [US2] Extend `src/components/CastleDetailView.test.tsx` with failing tests, for a
   castle built with the fields in `data-model.md` and a website:
   - the name, district, the period label, the conservation label, and the description appear;
   - every curiosity appears as a list item, and the markup contains the `lucide-scroll-text` class;
@@ -202,19 +202,19 @@ spec US2 is shown with that castle's data, and the link appears only where a web
 
 ### Implementation for User Story 2
 
-- [ ] T023 [P] [US2] Create `src/utils/castleDetailPalette.ts`: `PANEL_PALETTE` (`ground` `#1a1209`,
+- [X] T023 [P] [US2] Create `src/utils/castleDetailPalette.ts`: `PANEL_PALETTE` (`ground` `#1a1209`,
   `title` `#c9a84c`, `text` `#e8d9b0`), `STATUS_COLOUR` (`open` `#6fbf73`, `closed` `#d9534f`,
   `unknown` = text colour), and `CONSERVATION_COLOUR` for each `ConservationState` value
   (`Conservado` `#8fb3d9`, `Degradado` `#e0a04a`, `Ruína` `#b5a38a`), typed with the enum from
   `src/store/types.ts` (data-model.md ConservationColour; Castle.conservationState). Run T019 and
   confirm it passes. Depends on T006.
-- [ ] T024 [P] [US2] Create `src/components/CastleBadge.tsx` (named export, props `label` and
+- [X] T024 [P] [US2] Create `src/components/CastleBadge.tsx` (named export, props `label` and
   `colour`), a small pill with a border in the same colour. Run T020 and confirm it passes.
-- [ ] T025 [P] [US2] Create `src/components/CastleImage.tsx` (props `src?` and `alt`): an `img`
+- [X] T025 [P] [US2] Create `src/components/CastleImage.tsx` (props `src?` and `alt`): an `img`
   when `src` is set; on `onError` it switches to the placeholder block with the same 16:9 aspect
   ratio (`useState` for the error flag). Run T021 and confirm it passes. Use `images[0]` from the
   castle in the caller (data-model.md Castle.images: may be empty).
-- [ ] T026 [US2] Extend `src/components/CastleDetailView.tsx` to show, in order: `CastleImage`,
+- [X] T026 [US2] Extend `src/components/CastleDetailView.tsx` to show, in order: `CastleImage`,
   the title block (`CastlePopupContent`), district, period and conservation `CastleBadge`s (the
   conservation colour from `CONSERVATION_COLOUR`, data-model.md Castle.conservationState; the period
   label from `castle.period`), description, the curiosities list with lucide `ScrollText`, difficulty
@@ -240,7 +240,7 @@ closing or next-opening time, and highlighted hours are correct, including the b
 
 ### Tests for User Story 3 (write first, confirm they FAIL) ⚠️
 
-- [ ] T027 [P] [US3] Write failing tests in `src/utils/openingHours.test.ts` for
+- [X] T027 [P] [US3] Write failing tests in `src/utils/openingHours.test.ts` for
   `getOpeningStatus(hours, now)` (contracts `openingHours.ts`; research.md R5; data-model.md
   OpeningStatus). Cover:
   - open at 12:00 for 10:00–18:00 → `{ kind: 'open', closesAt: '18:00' }`;
@@ -252,7 +252,7 @@ closing or next-opening time, and highlighted hours are correct, including the b
   - `00:00`–`23:59` at 23:58 → open with `closesAt: '23:59'`;
   - no entry today but hours later in the week → not `unknown` (spec FR-018; data-model.md
     Castle.openingHours).
-- [ ] T028 [P] [US3] Write failing tests in `src/components/OpeningStatus.test.tsx`, with the
+- [X] T028 [P] [US3] Write failing tests in `src/components/OpeningStatus.test.tsx`, with the
   props from contracts `OpeningStatus` (`status`, `now`, `todayHours`):
   - `open` → text "Open · closes at 18:00" in `STATUS_COLOUR.open`;
   - `closed` with `dayOffset: 0` → "Closed · opens today at 09:00"; `1` → "Closed · opens tomorrow at
@@ -263,23 +263,23 @@ closing or next-opening time, and highlighted hours are correct, including the b
 
 ### Implementation for User Story 3
 
-- [ ] T029 [US3] Create `src/utils/openingHours.ts` with `OpeningStatus` and `getOpeningStatus`
+- [X] T029 [US3] Create `src/utils/openingHours.ts` with `OpeningStatus` and `getOpeningStatus`
   as in data-model.md OpeningStatus and contracts. It converts "HH:MM" strings to minutes, uses
   `now.getDay()` and the local minute of day, and looks ahead up to seven days. Run T027 and
   confirm it passes. Depends on the `Castle.openingHours` field of `src/store/types.ts` (data-model.md
   Castle.openingHours: keys may be missing).
-- [ ] T030 [US3] Create `src/components/OpeningStatus.tsx` (named export; props `status`, `now`,
+- [X] T030 [US3] Create `src/components/OpeningStatus.tsx` (named export; props `status`, `now`,
   `todayHours`). Render the status line with the colour from `STATUS_COLOUR`, the closing or
   next-opening text in the form given in spec FR-014 and FR-015, the weekday from `now` for
   `dayOffset` 2–6, and a highlighted today's-hours line. Run T028 and confirm it passes. Depends on
   T023, T029.
-- [ ] T031 [US3] Extend `src/components/CastleDetailView.tsx`: compute
+- [X] T031 [US3] Extend `src/components/CastleDetailView.tsx`: compute
   `getOpeningStatus(castle.openingHours, now)` and today's hours text (for example "10:00–18:00",
   or `null` when that day has no entry) from `now.getDay()` and the weekday key, and render
   `OpeningStatus` in place of the content slot after the title block (spec FR-016). Add a failing
   test first in `src/components/CastleDetailView.test.tsx`: at a given `now` inside hours, the output
   contains "Open · closes at 18:00". Confirm the test fails, then pass it. Depends on T030.
-- [ ] T032 [US3] In `src/components/CastleDetailPanel.tsx`, keep `now` in state initialised to
+- [X] T032 [US3] In `src/components/CastleDetailPanel.tsx`, keep `now` in state initialised to
   `new Date()`, refreshed by `setInterval` every 30 seconds in a `useEffect` while `isOpen` is true,
   and cleared when the panel closes or unmounts (research.md R6; spec FR-017). Pass `now` to
   `CastleDetailView`. The interval is covered by the browser check in quickstart.md §4; this effect
@@ -385,3 +385,8 @@ Recorded by T001 (before any change, on this branch):
 - T012 (US1): run as a pure `CastleDetailPanelView` with props, not through the store. `renderToStaticMarkup` reads zustand's initial state, so store-driven output cannot be asserted (same limit as feature 001 T017). The container `CastleDetailPanel` only wires stores; its behaviour is checked in the browser (quickstart.md §2).
 - T010 (US1): the feature 001 popup assertions were replaced, and the English labels from T018 were applied to the 001 tests.
 - US1 implemented: T001–T018 complete. Gates: 68 tests pass, `tsc -b` passes, build passes.
+- US2 implemented: T019–T026 complete. Gates: 83 tests pass, `tsc -b` passes.
+- Period and conservation badges show the stored data values as they are ("Medieval - Reconquista", "Conservado", "Ruína"). These come from `castles.json`, not from UI strings, so they stay as data until the i18n work. The difficulty label is English ("Easy", "Moderate", "Hard").
+- US3 implemented: T027–T032 complete. Gates: 102 tests pass, `tsc -b` passes, build passes, lint clean on the touched files.
+- The 30-second refresh (T032) re-renders the panel from a timer and reads the time at render, instead of calling setState inside the effect, which the react-hooks lint rule rejects. The timer itself is not unit-tested, as planned in research.md R1; it is checked in the browser (quickstart.md §4).
+- `getTodayHours` was added to `src/utils/openingHours.ts` for the today's-hours line; it is covered in `openingHours.test.ts`.

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useReducer } from 'react';
 import styled, { css } from 'styled-components';
 import { useIsPhone } from '../hooks/useIsPhone';
 import { useCastleSelectionStore } from '../store/useCastleSelectionStore';
@@ -81,6 +81,13 @@ export const CastleDetailPanel = () => {
   const castles = useCastleStore((state) => state.castles);
   const visited = useVisitStore((state) => state.visited);
   const isPhone = useIsPhone();
+  const [, refreshClock] = useReducer((count: number) => count + 1, 0);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const tick = window.setInterval(refreshClock, 30_000);
+    return () => window.clearInterval(tick);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
