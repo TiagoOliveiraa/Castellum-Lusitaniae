@@ -5,3 +5,9 @@ export const POPUP_PALETTE = {
   title: '#c9a84c',
   label: '#e8d9b0',
 } as const;
+
+export const PARCHMENT_PALETTE = {
+  paper: '#dfc79a',
+  land: '#f6ead0',
+  ink: '#4a2f14',
+} as const;
