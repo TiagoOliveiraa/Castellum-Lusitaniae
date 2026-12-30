@@ -22,9 +22,7 @@ export const useQuestStore = create<QuestStore>()(
       completeQuest: (id) =>
         set((state) => ({
           quests: state.quests.map((q) =>
-            q.id === id && !q.completed
-              ? { ...q, completed: true, completedAt: Date.now() }
-              : q
+            q.id === id && !q.completed ? { ...q, completed: true, completedAt: Date.now() } : q
           ),
         })),
       isCompleted: (id) => get().quests.some((q) => q.id === id && q.completed),

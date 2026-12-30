@@ -99,7 +99,9 @@ describe('CastleMarkerList conservation and difficulty (US4)', () => {
   ] as const)('sizes a %s castle as %s', (difficulty, expectedSize) => {
     const castle = all().find((c) => c.difficulty === difficulty);
     if (!castle) throw new Error(`dataset has no ${difficulty} castle`);
-    const html = renderToStaticMarkup(<CastleMarkerList castles={[castle]} visitedIds={new Set()} />);
+    const html = renderToStaticMarkup(
+      <CastleMarkerList castles={[castle]} visitedIds={new Set()} />
+    );
     expect(html).toContain(`data-icon-size="${expectedSize}"`);
   });
 });

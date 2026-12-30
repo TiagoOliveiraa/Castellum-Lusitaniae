@@ -16,7 +16,11 @@ type CastleMarkerListProps = {
 export const CastleMarkerList = ({ castles, visitedIds }: CastleMarkerListProps) => (
   <>
     {castles.map((castle) => (
-      <CastleMarker key={castle.id} castle={castle} visitState={getVisitState(castle, visitedIds)} />
+      <CastleMarker
+        key={castle.id}
+        castle={castle}
+        visitState={getVisitState(castle, visitedIds)}
+      />
     ))}
   </>
 );

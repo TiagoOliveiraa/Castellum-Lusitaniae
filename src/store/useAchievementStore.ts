@@ -15,10 +15,7 @@ export const useAchievementStore = create<AchievementStore>()(
       unlock: (achievement) => {
         if (get().isUnlocked(achievement.id)) return;
         set((state) => ({
-          achievements: [
-            ...state.achievements,
-            { ...achievement, unlockedAt: Date.now() },
-          ],
+          achievements: [...state.achievements, { ...achievement, unlockedAt: Date.now() }],
         }));
       },
       isUnlocked: (id) => get().achievements.some((a) => a.id === id),

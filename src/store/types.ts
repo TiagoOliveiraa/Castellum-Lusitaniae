@@ -65,14 +65,14 @@ export type Visit = {
   method: VisitMethod;
 };
 
-export enum PlayerTitle{
-  Peregrino = 'Peregrino',      // nível 1-5
-  Escudeiro = 'Escudeiro',      // nível 6-10
-  Cavaleiro = 'Cavaleiro',      // nível 11-20
-  Barão = 'Barão',              // nível 21-30
-  Conde = 'Conde',              // nível 31-40
-  Duque = 'Duque',              // nível 41-50
-  Rei = 'Rei',                  // nível 51+
+export enum PlayerTitle {
+  Peregrino = 'Peregrino', // nível 1-5
+  Escudeiro = 'Escudeiro', // nível 6-10
+  Cavaleiro = 'Cavaleiro', // nível 11-20
+  Barão = 'Barão', // nível 21-30
+  Conde = 'Conde', // nível 31-40
+  Duque = 'Duque', // nível 41-50
+  Rei = 'Rei', // nível 51+
 }
 
 export type Player = {
