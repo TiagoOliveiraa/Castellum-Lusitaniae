@@ -1,21 +1,15 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.0 -> 1.2.0 (MINOR: new principle VII for taste-skill design guidance)
-- Added principles:
-  - I. Test-Driven Development (NON-NEGOTIABLE)
-- Renumbered principles (content unchanged):
-  - I. Strict TypeScript → II. Strict TypeScript
-  - II. Functional Components, Hooks & Existing Conventions → III. (same title)
-  - III. Every New Component and Hook Is Tested → IV. (same title)
-  - IV. No New Dependencies Without Approval → V. (same title)
-  - V. No Secrets in the Repository → VI. (same title)
-- Cross-references to principle numbers in Known Deviations and Quality Gates updated to match.
+- Version change: 1.2.0 -> 1.2.1 (PATCH: clarifications, no principle added or removed)
+- Technology Stack: React version settled as 19; TODO(REACT_VERSION) resolved.
+- Technology Stack: tests described as several test files covering the different components,
+  hooks, stores and utils.
+- Known Deviations: removed the .env entry (now git-ignored); updated the component testing and
+  untested-files entries to match the current test suite.
 - Added sections: none
 - Removed sections: none
 - Deferred TODOs:
-  - TODO(REACT_VERSION): stated stack is React 18, package.json installs react ^19.2.5.
-  - Codebase conflicts recorded under "Known Deviations" (strict mode off, component testing
-    tooling absent, .env not git-ignored).
+  - Codebase conflicts recorded under "Known Deviations" (strict mode off, no DOM testing library).
 -->
 
 # Castellum Constitution
@@ -111,22 +105,20 @@ Rationale: consistent, deliberate visual design across the app is part of the pr
 ## Technology Stack & Constraints
 
 - Language: TypeScript (`~6.0`), bundled with Vite.
-- UI: React — TODO(REACT_VERSION): the requested stack is React 18, but `package.json` declares
-  `react`/`react-dom` `^19.2.5`. Until resolved, the version in `package.json` is what runs.
+- UI: React 19 (`react`/`react-dom` `^19.2.5`).
 - Routing: React Router; state: Zustand with `persist` (localStorage, `castellum-*` keys);
   UI: Radix Themes, styled-components, lucide-react; maps: Leaflet / react-leaflet.
-- Tests: Vitest. Formatting: Prettier (`.prettierrc`); linting: ESLint (`eslint.config.js`).
+- Tests: Vitest, with several test files covering the different components, hooks, stores and
+  utils, each placed next to the file it tests. Formatting: Prettier (`.prettierrc`); linting: ESLint (`eslint.config.js`).
   These configs MUST NOT be weakened to make code pass.
 
 ### Known Deviations (to be resolved)
 
 - `tsconfig.app.json` and `tsconfig.node.json` do not set `"strict": true` (violates Principle II).
-- Principles I and IV require component tests, but Vitest runs with `environment: 'node'` and no DOM /
-  React testing library is installed; enabling it requires new dev dependencies (Principle V
-  approval).
-- No existing component, page or hook (`Navbar`, `RootLayout`, pages, `useLocalStorage`) has a
-  test; only `src/utils/xp.test.ts` exists.
-- `.gitignore` covers `*.local` but not `.env` (Principle VI).
+- Vitest runs with `environment: 'node'` and no DOM / React testing library is installed, so
+  component tests assert on static HTML (`renderToStaticMarkup`) and cannot cover effects or
+  interaction; enabling that requires new dev dependencies (Principle V approval).
+- Some older files (`Navbar`, `RootLayout`, pages, `useLocalStorage`) still have no test.
 - `src/pages/NotFound.tsx` uses `export function` while other components use `export const`.
 
 ## Development Workflow & Quality Gates
@@ -152,4 +144,4 @@ Rationale: consistent, deliberate visual design across the app is part of the pr
 - Every PR review MUST check compliance with these principles; any justified deviation MUST be
   recorded in the plan's Complexity Tracking section.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-27 | **Last Amended**: 2026-12-09
+**Version**: 1.2.1 | **Ratified**: 2026-11-27 | **Last Amended**: 2026-12-30
