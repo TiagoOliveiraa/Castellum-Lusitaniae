@@ -8,20 +8,24 @@
     "district": "Braga",
     "period": "Medieval - Reconquista",
     "description": "Considerado o berço de Portugal, este castelo do séc. X foi a residência oficial do Conde D. Henrique e onde D. Afonso Henriques iniciou a fundação do reino.",
-    "curiosities": ["Diz a lenda que D. Afonso Henriques nasceu aqui.", "A Torre de Menagem tem 27m de altura.", "Classificado como Monumento Nacional em 1910."],
+    "curiosities": [
+      "Diz a lenda que D. Afonso Henriques nasceu aqui.",
+      "A Torre de Menagem tem 27m de altura.",
+      "Classificado como Monumento Nacional em 1910."
+    ],
     "images": ["https://images.example.com/guimaraes.jpg"],
     "difficulty": "moderado",
     "visitDuration": 60,
     "accessibility": false,
     "website": "https://castelodeguimaraes.pt",
     "openingHours": {
-        "monday": {"open": "10:00", "close": "18:00"},
-        "tuesday": { "open": "10:00", "close": "18:00" },
-        "wednesday": { "open": "10:00", "close": "18:00" },
-        "thursday": { "open": "10:00", "close": "18:00" },
-        "friday": { "open": "10:00", "close": "18:00" },
-        "saturday": { "open": "10:00", "close": "18:00" },
-        "sunday": { "open": "10:00", "close": "18:00" }
+      "monday": { "open": "10:00", "close": "18:00" },
+      "tuesday": { "open": "10:00", "close": "18:00" },
+      "wednesday": { "open": "10:00", "close": "18:00" },
+      "thursday": { "open": "10:00", "close": "18:00" },
+      "friday": { "open": "10:00", "close": "18:00" },
+      "saturday": { "open": "10:00", "close": "18:00" },
+      "sunday": { "open": "10:00", "close": "18:00" }
     },
     "conservationState": "Conservado"
   },
@@ -34,7 +38,11 @@
     "district": "Lisboa",
     "period": "Mouro",
     "description": "Sentinela da capital, ergue-se na colina mais alta de Lisboa. Foi conquistado aos mouros por D. Afonso Henriques com o auxílio de cruzados.",
-    "curiosities": ["Alberga uma Câmara Escura que permite ver a cidade em 360º.", "Foi Paço Real entre os séculos XIII e XVI.", "Os pavões residentes são um dos seus símbolos modernos."],
+    "curiosities": [
+      "Alberga uma Câmara Escura que permite ver a cidade em 360º.",
+      "Foi Paço Real entre os séculos XIII e XVI.",
+      "Os pavões residentes são um dos seus símbolos modernos."
+    ],
     "images": ["https://images.example.com/sao-jorge.jpg"],
     "difficulty": "moderado",
     "visitDuration": 120,
@@ -60,7 +68,11 @@
     "district": "Santarém",
     "period": "Medieval - Reconquista",
     "description": "Erguido numa ilha no meio do Rio Tejo, é um monumento icónico da Ordem dos Templários.",
-    "curiosities": ["O acesso é feito exclusivamente por barco.", "Fazia parte da Linha do Tejo dos Templários.", "Inspirou várias lendas românticas e cavalheirescas."],
+    "curiosities": [
+      "O acesso é feito exclusivamente por barco.",
+      "Fazia parte da Linha do Tejo dos Templários.",
+      "Inspirou várias lendas românticas e cavalheirescas."
+    ],
     "images": ["https://images.example.com/almourol.jpg"],
     "difficulty": "difícil",
     "visitDuration": 90,
@@ -84,7 +96,11 @@
     "district": "Portalegre",
     "period": "Medieval - Reconquista",
     "description": "Situado a 800 metros de altitude, oferece uma das vistas mais espetaculares de Portugal, vigiando a fronteira espanhola.",
-    "curiosities": ["A cisterna tem 10 metros de profundidade.", "Nunca foi tomado em combate.", "É conhecido como o ninho das águias."],
+    "curiosities": [
+      "A cisterna tem 10 metros de profundidade.",
+      "Nunca foi tomado em combate.",
+      "É conhecido como o ninho das águias."
+    ],
     "images": ["https://images.example.com/marvao.jpg"],
     "difficulty": "difícil",
     "visitDuration": 120,
@@ -109,7 +125,11 @@
     "district": "Faro",
     "period": "Mouro",
     "description": "A maior fortificação islâmica em Portugal, construída em arenito vermelho que lhe confere um aspeto único.",
-    "curiosities": ["Possui uma 'Cisterna da Moura' subterrânea colossal.", "Representa o apogeu de Silves enquanto capital do Xelb muçulmano.", "O material de construção chama-se Grés de Silves."],
+    "curiosities": [
+      "Possui uma 'Cisterna da Moura' subterrânea colossal.",
+      "Representa o apogeu de Silves enquanto capital do Xelb muçulmano.",
+      "O material de construção chama-se Grés de Silves."
+    ],
     "images": ["https://images.example.com/silves.jpg"],
     "difficulty": "moderado",
     "visitDuration": 90,
@@ -134,7 +154,11 @@
     "district": "Aveiro",
     "period": "Medieval - Afonsinismo",
     "description": "Com as suas icónicas cúpulas cónicas, parece saído de um conto de fadas. É um exemplo exímio de arquitetura militar defensiva.",
-    "curiosities": ["Sede da famosa Viagem Medieval em agosto.", "Foi reconstruído por D. Sancho I.", "A torre de menagem é uma das mais elegantes do país."],
+    "curiosities": [
+      "Sede da famosa Viagem Medieval em agosto.",
+      "Foi reconstruído por D. Sancho I.",
+      "A torre de menagem é uma das mais elegantes do país."
+    ],
     "images": ["https://images.example.com/feira.jpg"],
     "difficulty": "moderado",
     "visitDuration": 90,
@@ -158,7 +182,11 @@
     "district": "Bragança",
     "period": "Medieval - Reconquista",
     "description": "Um dos mais bem preservados de Portugal, com a sua cidadela medieval ainda habitada.",
-    "curiosities": ["Diz-se que a Torre da Princesa serviu de prisão para uma princesa infeliz.", "Possui um museu militar no interior.", "A Domus Municipalis (edifício raro) fica mesmo ao lado."],
+    "curiosities": [
+      "Diz-se que a Torre da Princesa serviu de prisão para uma princesa infeliz.",
+      "Possui um museu militar no interior.",
+      "A Domus Municipalis (edifício raro) fica mesmo ao lado."
+    ],
     "images": ["https://images.example.com/braganca.jpg"],
     "difficulty": "fácil",
     "visitDuration": 60,
@@ -182,7 +210,11 @@
     "district": "Leiria",
     "period": "Manuelino",
     "description": "Uma das Sete Maravilhas de Portugal. As suas muralhas circundam uma vila que é uma verdadeira viagem no tempo.",
-    "curiosities": ["Faz parte do dote que os reis davam às rainhas.", "O castelo funciona atualmente como Pousada Histórica.", "As muralhas têm um perímetro de 1.5km."],
+    "curiosities": [
+      "Faz parte do dote que os reis davam às rainhas.",
+      "O castelo funciona atualmente como Pousada Histórica.",
+      "As muralhas têm um perímetro de 1.5km."
+    ],
     "images": ["https://images.example.com/obidos.jpg"],
     "difficulty": "moderado",
     "visitDuration": 150,
@@ -207,7 +239,11 @@
     "district": "Évora",
     "period": "Medieval - Reconquista",
     "description": "Construído em xisto, domina a paisagem do Grande Lago do Alqueva a partir de um dos cumes mais altos da região.",
-    "curiosities": ["A praça de armas serviu como praça de touros durante décadas.", "É um dos pontos favoritos para observação astronómica.", "A vila medieval é inteiramente pedonal."],
+    "curiosities": [
+      "A praça de armas serviu como praça de touros durante décadas.",
+      "É um dos pontos favoritos para observação astronómica.",
+      "A vila medieval é inteiramente pedonal."
+    ],
     "images": ["https://images.example.com/monsaraz.jpg"],
     "difficulty": "fácil",
     "visitDuration": 90,
@@ -232,7 +268,11 @@
     "district": "Guarda",
     "period": "Medieval - Afonsinismo",
     "description": "Aldeia histórica onde o castelo parece fundir-se com as formações rochosas de granito.",
-    "curiosities": ["Tem o nome derivado do anel (sortija) usado em torneios medievais.", "Mantém uma porta em ogiva perfeitamente preservada.", "Cenário frequente de filmes de época."],
+    "curiosities": [
+      "Tem o nome derivado do anel (sortija) usado em torneios medievais.",
+      "Mantém uma porta em ogiva perfeitamente preservada.",
+      "Cenário frequente de filmes de época."
+    ],
     "images": ["https://images.example.com/sortelha.jpg"],
     "difficulty": "moderado",
     "visitDuration": 60,
@@ -252,12 +292,16 @@
     "id": "11",
     "name": "Castelo de Elvas",
     "slug": "castelo-elvas",
-    "coordinates": { "lat": 38.8833, "lng": -7.1630 },
+    "coordinates": { "lat": 38.8833, "lng": -7.163 },
     "region": "Alentejo",
     "district": "Portalegre",
     "period": "Moderno",
     "description": "Integrado na maior fortificação abaluartada do mundo, Património da Humanidade pela UNESCO.",
-    "curiosities": ["Suportou inúmeros cercos durante as Guerras da Restauração.", "O aqueduto da Amoreira levava água diretamente para o interior.", "Faz parte de um sistema defensivo em estrela."],
+    "curiosities": [
+      "Suportou inúmeros cercos durante as Guerras da Restauração.",
+      "O aqueduto da Amoreira levava água diretamente para o interior.",
+      "Faz parte de um sistema defensivo em estrela."
+    ],
     "images": ["https://images.example.com/elvas.jpg"],
     "difficulty": "fácil",
     "visitDuration": 90,
@@ -281,7 +325,11 @@
     "district": "Beja",
     "period": "Medieval - Afonsinismo",
     "description": "Famoso pela sua Torre de Menagem, uma das mais altas e impressionantes de Portugal.",
-    "curiosities": ["A torre é construída em mármore.", "O castelo assenta sobre estruturas romanas.", "Vê-se Espanha do topo da torre."],
+    "curiosities": [
+      "A torre é construída em mármore.",
+      "O castelo assenta sobre estruturas romanas.",
+      "Vê-se Espanha do topo da torre."
+    ],
     "images": ["https://images.example.com/beja.jpg"],
     "difficulty": "fácil",
     "visitDuration": 60,
@@ -306,7 +354,11 @@
     "district": "Leiria",
     "period": "Medieval - Afonsinismo",
     "description": "Uma residência real com uma varanda gótica icónica que oferece vista para toda a cidade.",
-    "curiosities": ["Residência favorita da Rainha Santa Isabel.", "Foi destruído nas invasões francesas e recuperado.", "A galeria lateral é um exemplo único de luxo palaciano."],
+    "curiosities": [
+      "Residência favorita da Rainha Santa Isabel.",
+      "Foi destruído nas invasões francesas e recuperado.",
+      "A galeria lateral é um exemplo único de luxo palaciano."
+    ],
     "images": ["https://images.example.com/leiria.jpg"],
     "difficulty": "moderado",
     "visitDuration": 90,
@@ -331,7 +383,11 @@
     "district": "Santarém",
     "period": "Medieval - Reconquista",
     "description": "Quartel-general dos Templários em Portugal, parte integrante do Convento de Cristo.",
-    "curiosities": ["Abriga a famosa Janela do Capítulo.", "A Charola templária é única no mundo ocidental.", "Foi residência do Infante D. Henrique."],
+    "curiosities": [
+      "Abriga a famosa Janela do Capítulo.",
+      "A Charola templária é única no mundo ocidental.",
+      "Foi residência do Infante D. Henrique."
+    ],
     "images": ["https://images.example.com/tomar.jpg"],
     "difficulty": "moderado",
     "visitDuration": 150,
@@ -356,7 +412,11 @@
     "district": "Évora",
     "period": "Medieval - Afonsinismo",
     "description": "Um dos poucos castelos de planta circular no mundo, vigiando as terras dos tapetes de Arraiolos.",
-    "curiosities": ["A muralha circular tem quase 500m de extensão.", "No interior está a Igreja do Salvador.", "Foi residência dos Condes de Arraiolos."],
+    "curiosities": [
+      "A muralha circular tem quase 500m de extensão.",
+      "No interior está a Igreja do Salvador.",
+      "Foi residência dos Condes de Arraiolos."
+    ],
     "images": ["https://images.example.com/arraiolos.jpg"],
     "difficulty": "fácil",
     "visitDuration": 45,
@@ -381,7 +441,11 @@
     "district": "Viana do Castelo",
     "period": "Medieval - Afonsinismo",
     "description": "Localizado no Parque Nacional da Peneda-Gerês, famoso pelos seus 64 espigueiros de granito.",
-    "curiosities": ["A sua construção atual deve-se a D. Dinis.", "Foi fundamental nas guerras contra Castela.", "Os espigueiros à volta parecem um pequeno exército de pedra."],
+    "curiosities": [
+      "A sua construção atual deve-se a D. Dinis.",
+      "Foi fundamental nas guerras contra Castela.",
+      "Os espigueiros à volta parecem um pequeno exército de pedra."
+    ],
     "images": ["https://images.example.com/lindoso.jpg"],
     "difficulty": "fácil",
     "visitDuration": 60,
@@ -405,7 +469,11 @@
     "district": "Viana do Castelo",
     "period": "Medieval - Reconquista",
     "description": "Ruínas dramáticas a mais de 1000m de altitude, envoltas pela bruma do Gerês.",
-    "curiosities": ["O acesso é feito por um trilho íngreme de 15 minutos.", "As portas de ferro foram conquistadas aos espanhóis.", "A vista abrange as serras da Peneda e do Laboreiro."],
+    "curiosities": [
+      "O acesso é feito por um trilho íngreme de 15 minutos.",
+      "As portas de ferro foram conquistadas aos espanhóis.",
+      "A vista abrange as serras da Peneda e do Laboreiro."
+    ],
     "images": ["https://images.example.com/castrolaboreiro.jpg"],
     "difficulty": "difícil",
     "visitDuration": 90,
@@ -430,7 +498,11 @@
     "district": "Castelo Branco",
     "period": "Manuelino",
     "description": "Berço da família Cabral, ligada ao descobrimento do Brasil.",
-    "curiosities": ["Possui uma janela manuelina magnífica virada para a Serra da Estrela.", "Foi transformado em residência senhorial.", "Belmonte é famosa pela sua comunidade judaica."],
+    "curiosities": [
+      "Possui uma janela manuelina magnífica virada para a Serra da Estrela.",
+      "Foi transformado em residência senhorial.",
+      "Belmonte é famosa pela sua comunidade judaica."
+    ],
     "images": ["https://images.example.com/belmonte.jpg"],
     "difficulty": "fácil",
     "visitDuration": 60,
@@ -454,7 +526,11 @@
     "district": "Setúbal",
     "period": "Medieval - Reconquista",
     "description": "Dominando a serra da Arrábida, foi sede da Ordem de Santiago.",
-    "curiosities": ["Contém uma Pousada Histórica no antigo convento.", "Vê-se Lisboa e o estuário do Sado do topo.", "Tem uma igreja barroca no interior."],
+    "curiosities": [
+      "Contém uma Pousada Histórica no antigo convento.",
+      "Vê-se Lisboa e o estuário do Sado do topo.",
+      "Tem uma igreja barroca no interior."
+    ],
     "images": ["https://images.example.com/palmela.jpg"],
     "difficulty": "fácil",
     "visitDuration": 90,
@@ -479,13 +555,17 @@
     "district": "Leiria",
     "period": "Manuelino",
     "description": "Destaca-se pelas suas torres coroadas por telhados verdes e arquitetura híbrida entre militar e palácio.",
-    "curiosities": ["Os telhados verdes são de cerâmica vitrificada.", "Sofreu grandes danos no terramoto de 1755.", "Foi residência de D. Afonso, Conde de Ourém."],
+    "curiosities": [
+      "Os telhados verdes são de cerâmica vitrificada.",
+      "Sofreu grandes danos no terramoto de 1755.",
+      "Foi residência de D. Afonso, Conde de Ourém."
+    ],
     "images": ["https://images.example.com/portomos.jpg"],
     "difficulty": "fácil",
     "visitDuration": 45,
     "accessibility": true,
     "openingHours": {
-      "monday": {"open": "09:30", "close": "18:00"},
+      "monday": { "open": "09:30", "close": "18:00" },
       "tuesday": { "open": "10:00", "close": "18:00" },
       "wednesday": { "open": "10:00", "close": "18:00" },
       "thursday": { "open": "10:00", "close": "18:00" },
@@ -499,12 +579,16 @@
     "id": "21",
     "name": "Castelo de Estremoz",
     "slug": "castelo-estremoz",
-    "coordinates": { "lat": 38.8417, "lng": -7.5920 },
+    "coordinates": { "lat": 38.8417, "lng": -7.592 },
     "region": "Alentejo",
     "district": "Évora",
     "period": "Medieval - Afonsinismo",
     "description": "Possui a Torre das Três Coroas, feita de mármore branco e com 27 metros de altura.",
-    "curiosities": ["A Rainha Santa Isabel morreu aqui em 1336.", "É uma das cidades de mármore do Alentejo.", "A torre brilha sob a luz da lua."],
+    "curiosities": [
+      "A Rainha Santa Isabel morreu aqui em 1336.",
+      "É uma das cidades de mármore do Alentejo.",
+      "A torre brilha sob a luz da lua."
+    ],
     "images": ["https://images.example.com/estremoz.jpg"],
     "difficulty": "fácil",
     "visitDuration": 60,
@@ -528,7 +612,11 @@
     "district": "Coimbra",
     "period": "Medieval - Reconquista",
     "description": "Uma fortaleza colossal que vigia o Vale do Mondego, ligada ao destino de Inês de Castro.",
-    "curiosities": ["Aqui decidiu-se a morte de Inês de Castro.", "A cerca amuralhada é uma das maiores do país.", "Alberga a Igreja de Santa Maria da Alcáçova."],
+    "curiosities": [
+      "Aqui decidiu-se a morte de Inês de Castro.",
+      "A cerca amuralhada é uma das maiores do país.",
+      "Alberga a Igreja de Santa Maria da Alcáçova."
+    ],
     "images": ["https://images.example.com/montemor.jpg"],
     "difficulty": "moderado",
     "visitDuration": 90,
@@ -552,7 +640,11 @@
     "district": "Setúbal",
     "period": "Mouro",
     "description": "O último castelo sobre o mar a manter a traça medieval, vigia a baía de Sesimbra.",
-    "curiosities": ["Foi conquistado e perdido várias vezes para os mouros.", "Possui um cemitério setecentista no interior.", "A vista para o Cabo Espichel é soberba."],
+    "curiosities": [
+      "Foi conquistado e perdido várias vezes para os mouros.",
+      "Possui um cemitério setecentista no interior.",
+      "A vista para o Cabo Espichel é soberba."
+    ],
     "images": ["https://images.example.com/sesimbra.jpg"],
     "difficulty": "moderado",
     "visitDuration": 60,
@@ -577,7 +669,11 @@
     "district": "Évora",
     "period": "Manuelino",
     "description": "Um torreão quadrangular com nós esculpidos na pedra (arquitetura manuelina) e uma vista de 360º sobre a planície.",
-    "curiosities": ["Aqui foi assinada a Convenção de Evoramonte que pôs fim à Guerra Civil.", "As muralhas têm quatro nós em relevo simbólicos.", "É um exemplar único em Portugal."],
+    "curiosities": [
+      "Aqui foi assinada a Convenção de Evoramonte que pôs fim à Guerra Civil.",
+      "As muralhas têm quatro nós em relevo simbólicos.",
+      "É um exemplar único em Portugal."
+    ],
     "images": ["https://images.example.com/evoramonte.jpg"],
     "difficulty": "moderado",
     "visitDuration": 45,
@@ -601,7 +697,11 @@
     "district": "Faro",
     "period": "Medieval - Reconquista",
     "description": "Vigia a foz do Guadiana e a fronteira com Espanha. Foi a primeira sede da Ordem de Cristo.",
-    "curiosities": ["Faz parte de uma reserva natural.", "Realiza dias medievais em agosto.", "D. Dinis deu-lhe grande importância estratégica."],
+    "curiosities": [
+      "Faz parte de uma reserva natural.",
+      "Realiza dias medievais em agosto.",
+      "D. Dinis deu-lhe grande importância estratégica."
+    ],
     "images": ["https://images.example.com/castromarim.jpg"],
     "difficulty": "fácil",
     "visitDuration": 75,
@@ -626,7 +726,11 @@
     "district": "Guarda",
     "period": "Medieval - Afonsinismo",
     "description": "Conhecido como o Castelo das Cinco Quinas devido à forma da sua torre de menagem pentagonal.",
-    "curiosities": ["A torre pentagonal é única no país.", "Está ligado ao milagre das rosas da Rainha Santa Isabel.", "Fica junto ao Rio Côa."],
+    "curiosities": [
+      "A torre pentagonal é única no país.",
+      "Está ligado ao milagre das rosas da Rainha Santa Isabel.",
+      "Fica junto ao Rio Côa."
+    ],
     "images": ["https://images.example.com/sabugal.jpg"],
     "difficulty": "moderado",
     "visitDuration": 60,
@@ -650,7 +754,11 @@
     "district": "Viseu",
     "period": "Medieval - Reconquista",
     "description": "Um dos mais elegantes castelos portugueses, com planta triangular e torres delgadas.",
-    "curiosities": ["Ligado ao lendário Magriço (Cavaleiro dos Doze de Inglaterra).", "É pequeno mas de rara beleza arquitetónica.", "Situado no topo de um rochedo granítico."],
+    "curiosities": [
+      "Ligado ao lendário Magriço (Cavaleiro dos Doze de Inglaterra).",
+      "É pequeno mas de rara beleza arquitetónica.",
+      "Situado no topo de um rochedo granítico."
+    ],
     "images": ["https://images.example.com/penedono.jpg"],
     "difficulty": "moderado",
     "visitDuration": 45,
@@ -674,7 +782,11 @@
     "district": "Portalegre",
     "period": "Medieval - Afonsinismo",
     "description": "Uma fortaleza imponente no centro da vila, com torres quadradas e um aspeto sólido.",
-    "curiosities": ["Fundado por D. Pedro I.", "Tem uma porta gótica de grande elegância.", "Fica perto da famosa coudelaria real."],
+    "curiosities": [
+      "Fundado por D. Pedro I.",
+      "Tem uma porta gótica de grande elegância.",
+      "Fica perto da famosa coudelaria real."
+    ],
     "images": ["https://images.example.com/alter.jpg"],
     "difficulty": "fácil",
     "visitDuration": 45,
@@ -698,7 +810,11 @@
     "district": "Coimbra",
     "period": "Medieval - Reconquista",
     "description": "Pequena fortificação serrana situada junto à Ermida de Nossa Senhora da Piedade.",
-    "curiosities": ["Também chamado Castelo de Arouce.", "Cenário de muitas lendas de amor entre reis e mouras.", "Rodeado por praias fluviais e serras."],
+    "curiosities": [
+      "Também chamado Castelo de Arouce.",
+      "Cenário de muitas lendas de amor entre reis e mouras.",
+      "Rodeado por praias fluviais e serras."
+    ],
     "images": ["https://images.example.com/lousa.jpg"],
     "difficulty": "moderado",
     "visitDuration": 45,
@@ -723,7 +839,11 @@
     "district": "Évora",
     "period": "Moderno",
     "description": "Fortaleza que foi a primeira morada dos Duques de Bragança nesta vila antes da construção do Paço Ducal.",
-    "curiosities": ["Possui um museu de arqueologia no interior.", "A vila foi residência real de verão.", "A cerca amuralhada protege o centro histórico."],
+    "curiosities": [
+      "Possui um museu de arqueologia no interior.",
+      "A vila foi residência real de verão.",
+      "A cerca amuralhada protege o centro histórico."
+    ],
     "images": ["https://images.example.com/vilavicosa.jpg"],
     "difficulty": "fácil",
     "visitDuration": 60,

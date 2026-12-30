@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Environment files
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,3 +27,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Skills instaladas (reinstalar a partir de skills-lock.json)
+.agents/
+.claude/skills/design-taste-frontend/
+.claude/skills/find-skills
+
+# Personal Claude instructions (not versioned)
+CLAUDE.md

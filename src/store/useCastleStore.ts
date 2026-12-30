@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import castlesData from '../data/castles.json';
 import type { Castle } from './types';
 
 type CastleStore = {
@@ -7,6 +8,6 @@ type CastleStore = {
 };
 
 export const useCastleStore = create<CastleStore>((set) => ({
-  castles: [],
+  castles: castlesData as Castle[],
   setCastles: (castles) => set({ castles }),
 }));
